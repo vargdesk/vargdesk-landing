@@ -83,6 +83,30 @@
       --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+    ::view-transition-old(root) {
+      z-index: 1;
+    }
+    ::view-transition-new(root) {
+      z-index: 9999;
+    }
+    .vd-ink-wave {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%) scale(0);
+      opacity: 0.92;
+      transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease 0.24s;
+    }
+    .vd-ink-wave.is-open {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 0;
+    }
     body.dark {
       --bg: #0E131B;
       --surface: #151C27;
@@ -139,17 +163,23 @@
       height: 36px;
       border-radius: 10px;
       overflow: hidden;
-      background: var(--primary);
-      color: var(--primary-ink);
+      background: #FFFFFF;
+      border: 1px solid rgba(17, 28, 42, 0.08);
       display: grid;
       place-items: center;
-      box-shadow: var(--shadow-sm);
+      box-shadow: 0 2px 8px rgba(10, 20, 36, 0.08);
       flex-shrink: 0;
+      transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    body.dark .brand-mark {
+      background: #1C2533;
+      border-color: rgba(255, 255, 255, 0.12);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
     }
     .brand-mark img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
       display: block;
     }
     @keyframes viOrbFloatA {
@@ -836,6 +866,274 @@
       .bento, .pricing-grid { grid-template-columns: 1fr; }
       .swatch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
+    .vd-sub-toggle {
+      margin: 0 auto 30px;
+      display: flex;
+      width: fit-content;
+      align-items: center;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 999px;
+      background: rgba(27, 47, 73, 0.07);
+      border: 1px solid var(--border);
+    }
+    .vd-sub-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 22px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .vd-sub-toggle-btn.is-active {
+      background: #1B2F49;
+      color: #FFFFFF;
+      box-shadow: 0 5px 16px rgba(20, 35, 54, 0.22);
+    }
+    .vd-save-chip {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2.5px 8px;
+      border-radius: 999px;
+      background: rgba(197, 139, 42, 0.18);
+      color: #9E6B18;
+    }
+    .vd-sub-toggle-btn.is-active .vd-save-chip {
+      background: #C58B2A;
+      color: #FFFFFF;
+    }
+    .vd-plan-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
+      align-items: stretch;
+      padding-top: 14px;
+    }
+    .vd-plan-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 40px 28px 30px;
+      border-radius: 26px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: 0 10px 28px rgba(15, 27, 45, 0.05);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+    }
+    .vd-plan-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 42px rgba(15, 27, 45, 0.1);
+    }
+    .vd-plan-card.is-popular {
+      border: 1.5px solid #C58B2A;
+      box-shadow: 0 18px 40px rgba(27, 47, 73, 0.12);
+    }
+    .vd-plan-card.is-executive {
+      border-color: rgba(243, 201, 120, 0.28);
+      background: linear-gradient(160deg, #142336 0%, #203755 100%);
+      color: #FFFFFF;
+      box-shadow: 0 20px 44px rgba(14, 26, 42, 0.24);
+    }
+    .vd-plan-card.is-coming-soon {
+      opacity: 0.92;
+    }
+    .vd-plan-floating-badge {
+      position: absolute;
+      top: -13px;
+      left: 28px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: #C58B2A;
+      color: #FFFFFF;
+    }
+    .vd-plan-card.is-executive .vd-plan-floating-badge {
+      background: #F3C978;
+      color: #142336;
+    }
+    .vd-plan-card.is-coming-soon .vd-plan-floating-badge {
+      background: rgba(27, 47, 73, 0.12);
+      color: var(--muted);
+    }
+    .vd-plan-name {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+    .vd-plan-card.is-executive .vd-plan-name {
+      color: #FFFFFF;
+    }
+    .vd-plan-price {
+      display: flex;
+      align-items: baseline;
+      margin-top: 22px;
+      font-size: 42px;
+      line-height: 1;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--text);
+    }
+    .vd-plan-currency {
+      font-size: 24px;
+      font-weight: 700;
+      margin-right: 3px;
+      opacity: 0.82;
+    }
+    .vd-plan-period {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-left: 4px;
+      letter-spacing: 0;
+    }
+    .vd-plan-card.is-executive .vd-plan-price {
+      color: #FFFFFF;
+    }
+    .vd-plan-card.is-executive .vd-plan-period {
+      color: rgba(220, 232, 244, 0.72);
+    }
+    .vd-plan-subprice {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+      min-height: 19px;
+    }
+    .vd-plan-card.is-executive .vd-plan-subprice {
+      color: rgba(220, 232, 244, 0.72);
+    }
+    .vd-plan-features {
+      list-style: none;
+      margin: 28px 0 32px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      flex: 1;
+    }
+    .vd-plan-features li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      line-height: 1.4;
+      color: var(--text);
+    }
+    .vd-plan-card.is-executive .vd-plan-features li {
+      color: rgba(236, 243, 250, 0.92);
+    }
+    .vd-plan-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      background: rgba(44, 74, 110, 0.1);
+      color: #2C4A6E;
+    }
+    .vd-plan-card.is-popular .vd-plan-check {
+      background: rgba(197, 139, 42, 0.16);
+      color: #9E6B18;
+    }
+    .vd-plan-card.is-executive .vd-plan-check {
+      background: rgba(243, 201, 120, 0.2);
+      color: #F3C978;
+    }
+    .vd-plan-btn {
+      width: 100%;
+      height: 48px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .vd-plan-btn.is-primary {
+      background: #1B2F49;
+      border-color: transparent;
+      color: #FFFFFF;
+    }
+    .vd-plan-card.is-executive .vd-plan-btn.is-primary {
+      background: #C58B2A;
+      color: #142336;
+    }
+    .vd-plan-btn.is-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+    .vd-plan-btn.is-soon-btn {
+      background: var(--surface-soft);
+      color: var(--muted);
+      cursor: default;
+    }
+    body.dark .vd-sub-toggle {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+    body.dark .vd-sub-toggle-btn.is-active {
+      background: #C58B2A;
+      color: #142336;
+    }
+    body.dark .vd-sub-toggle-btn.is-active .vd-save-chip {
+      background: #142336;
+      color: #F3C978;
+    }
+    body.dark .vd-plan-card:not(.is-executive) {
+      border-color: rgba(255, 255, 255, 0.11);
+    }
+    body.dark .vd-plan-card.is-popular {
+      border-color: #D9A043;
+    }
+    body.dark .vd-plan-check {
+      background: rgba(125, 176, 232, 0.16);
+      color: #8CC0F4;
+    }
+    body.dark .vd-plan-card.is-popular .vd-plan-check {
+      background: rgba(197, 139, 42, 0.22);
+      color: #F3C978;
+    }
+    body.dark .vd-plan-card.is-coming-soon .vd-plan-floating-badge {
+      background: rgba(255, 255, 255, 0.12);
+      color: rgba(226, 232, 240, 0.8);
+    }
+    @media (max-width: 1080px) {
+      .vd-plan-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .vd-plan-grid {
+        grid-template-columns: 1fr;
+        gap: 26px;
+        max-width: 440px;
+        margin: 0 auto;
+      }
+      .vd-plan-card {
+        padding: 36px 26px 28px;
+      }
+      .vd-plan-floating-badge {
+        left: 26px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -956,6 +1254,7 @@
           <p class="sec-desc">Pick any brand colour inside VargDesk Settings &rarr; Appearance. The app automatically computes your Main, Accent (strictly for clickable buttons), Light, and Dark surfaces with auto-contrast text.</p>
           <div style="display:flex;align-items:center;gap:12px;margin-top:20px;flex-wrap:wrap;">
             <input id="demo-color" type="color" value="#2C4A6E" aria-label="Pick brand color" style="width:54px;height:40px;border:1px solid var(--border);border-radius:10px;padding:3px;cursor:pointer;background:var(--surface);">
+            <button id="demo-dark-toggle" class="btn" type="button" aria-pressed="false"><span id="demo-dark-icon" aria-hidden="true">&#9790;</span> <span id="demo-dark-label">Dark Mode: Off</span></button>
             <button id="demo-reset" class="btn" type="button">Reset Default</button>
             <a class="btn btn-accent" href="https://web.vargdesk.co.in/">Try Inside App &rarr;</a>
           </div>
@@ -978,61 +1277,64 @@
         <h2>Simple plans that grow with your batches</h2>
         <p class="sec-desc">Transparent monthly and annual billing via Razorpay (UPI AutoPay &amp; Cards).</p>
       </div>
-      <div class="cycle-wrap" role="tablist" aria-label="Billing cycle">
-        <button class="cycle-btn active" type="button" data-cycle="monthly">Monthly</button>
-        <button class="cycle-btn" type="button" data-cycle="yearly">Annually <span class="save-tag">-20%</span></button>
+      <div class="vd-sub-toggle" role="tablist" aria-label="Billing cycle">
+        <button class="vd-sub-toggle-btn is-active" type="button" data-cycle="monthly">Monthly</button>
+        <button class="vd-sub-toggle-btn" type="button" data-cycle="yearly">Annually <span class="vd-save-chip">Save 20%</span></button>
       </div>
-      <div class="pricing-grid">
-        <article class="plan">
-          <h3>Free</h3>
-          <div class="plan-price">&#8377;0<small>/mo</small></div>
-          <div class="plan-sub">Forever starter plan</div>
-          <ul>
-            <li>&#10003; <b>2 batches</b></li>
-            <li>&#10003; <b>30 students</b></li>
-            <li>&#10003; <b>40 min</b> live class limit</li>
-            <li>&#10003; Attendance &amp; assignments</li>
+      <div class="vd-plan-grid">
+        <article class="vd-plan-card is-starter">
+          <h3 class="vd-plan-name">Free</h3>
+          <div class="vd-plan-price"><span class="vd-plan-currency">&#8377;</span>0<span class="vd-plan-period">/mo</span></div>
+          <div class="vd-plan-subprice">Forever starter plan</div>
+          <ul class="vd-plan-features">
+            <li><span class="vd-plan-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>2</b> batches</span></li>
+            <li><span class="vd-plan-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>30</b> students</span></li>
+            <li><span class="vd-plan-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>40 min</b> live class limit</span></li>
+            <li><span class="vd-plan-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Live classes &amp; attendance</span></li>
+            <li><span class="vd-plan-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Assignments &amp; alerts</span></li>
           </ul>
-          <a class="btn" href="https://web.vargdesk.co.in/">Start Free</a>
+          <a class="vd-plan-btn" href="https://web.vargdesk.co.in/">Start Free</a>
         </article>
-        <article class="plan">
-          <span class="plan-badge">Popular</span>
-          <h3>Pro Teacher</h3>
-          <div class="plan-price" data-mo="499" data-yr="4790">&#8377;499<small>/mo</small></div>
-          <div class="plan-sub" data-mo-sub="Billed monthly" data-yr-sub="&#8377;399/mo billed yearly (20% off)">Billed monthly</div>
-          <ul>
-            <li>&#10003; <b>10 batches</b></li>
-            <li>&#10003; <b>500 students</b></li>
-            <li>&#10003; <b>90 min</b> live class limit</li>
-            <li>&#10003; Attendance reports &amp; support</li>
+        <article class="vd-plan-card is-popular">
+          <span class="vd-plan-floating-badge">Popular</span>
+          <h3 class="vd-plan-name">Pro Teacher</h3>
+          <div class="vd-plan-price" data-mo="499" data-yr="4790"><span class="vd-plan-currency">&#8377;</span>499<span class="vd-plan-period">/mo</span></div>
+          <div class="vd-plan-subprice" data-mo-sub="Billed monthly" data-yr-sub="&#8377;399/mo billed yearly (20% off)">Billed monthly</div>
+          <ul class="vd-plan-features">
+            <li><span class="vd-plan-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>10</b> batches</span></li>
+            <li><span class="vd-plan-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>500</b> students</span></li>
+            <li><span class="vd-plan-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>90 min</b> live class limit</span></li>
+            <li><span class="vd-plan-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Attendance reports</span></li>
+            <li><span class="vd-plan-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Priority email support</span></li>
           </ul>
-          <a class="btn btn-accent" href="https://web.vargdesk.co.in/">Get Pro Teacher</a>
+          <a class="vd-plan-btn is-primary" href="https://web.vargdesk.co.in/">Get Pro Teacher</a>
         </article>
-        <article class="plan featured">
-          <span class="plan-badge">Best Value</span>
-          <h3>Teacher Plus</h3>
-          <div class="plan-price" data-mo="675" data-yr="6480">&#8377;675<small>/mo</small></div>
-          <div class="plan-sub" data-mo-sub="Billed monthly" data-yr-sub="&#8377;540/mo billed yearly (20% off)">Billed monthly</div>
-          <ul>
-            <li>&#10003; <b>50 batches</b></li>
-            <li>&#10003; <b>1,500 students</b></li>
-            <li>&#10003; <b>Unlimited</b> live class duration</li>
-            <li>&#10003; YouTube auto-recording &amp; CSV</li>
+        <article class="vd-plan-card is-executive">
+          <span class="vd-plan-floating-badge">Best Value</span>
+          <h3 class="vd-plan-name">Teacher Plus</h3>
+          <div class="vd-plan-price" data-mo="675" data-yr="6480"><span class="vd-plan-currency">&#8377;</span>675<span class="vd-plan-period">/mo</span></div>
+          <div class="vd-plan-subprice" data-mo-sub="Billed monthly" data-yr-sub="&#8377;540/mo billed yearly (20% off)">Billed monthly</div>
+          <ul class="vd-plan-features">
+            <li><span class="vd-plan-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>50</b> batches</span></li>
+            <li><span class="vd-plan-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>1,500</b> students</span></li>
+            <li><span class="vd-plan-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Unlimited</b> live class duration</span></li>
+            <li><span class="vd-plan-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Attendance exports</span></li>
+            <li><span class="vd-plan-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Priority support</span></li>
           </ul>
-          <a class="btn btn-accent" href="https://web.vargdesk.co.in/">Get Teacher Plus</a>
+          <a class="vd-plan-btn is-primary" href="https://web.vargdesk.co.in/">Get Teacher Plus</a>
         </article>
-        <article class="plan">
-          <span class="plan-badge">Coming Soon</span>
-          <h3>Coaching Plus</h3>
-          <div class="plan-price" data-mo="1725" data-yr="16560">&#8377;1,725<small>/mo</small></div>
-          <div class="plan-sub" data-mo-sub="Planned monthly rate" data-yr-sub="&#8377;1,380/mo planned yearly">Planned monthly rate</div>
-          <ul>
-            <li>&#10003; <b>100+ batches</b></li>
-            <li>&#10003; <b>5,000+ students</b></li>
-            <li>&#10003; <b>Unlimited</b> live class duration</li>
-            <li>&#10003; Multi-teacher academy tools</li>
+        <article class="vd-plan-card is-coming-soon">
+          <span class="vd-plan-floating-badge">Coming Soon</span>
+          <h3 class="vd-plan-name">Coaching Plus</h3>
+          <div class="vd-plan-price" data-mo="1725" data-yr="16560"><span class="vd-plan-currency">&#8377;</span>1,725<span class="vd-plan-period">/mo</span></div>
+          <div class="vd-plan-subprice" data-mo-sub="Billed monthly" data-yr-sub="&#8377;1,380/mo billed yearly (20% off)">Billed monthly</div>
+          <ul class="vd-plan-features">
+            <li><span class="vd-plan-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Built for coaching institutes</span></li>
+            <li><span class="vd-plan-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Advanced multi-teacher tools</span></li>
+            <li><span class="vd-plan-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Unlimited</b> live class duration</span></li>
+            <li><span class="vd-plan-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Institute-grade management</span></li>
           </ul>
-          <a class="btn" href="https://web.vargdesk.co.in/">Check Status</a>
+          <button class="vd-plan-btn is-soon-btn" type="button" disabled>Coming Soon</button>
         </article>
       </div>
     </section>
@@ -1114,8 +1416,21 @@
   <script>
     (function () {
       const themeBtn = document.getElementById("theme-toggle");
+      const demoDarkBtn = document.getElementById("demo-dark-toggle");
+      const demoDarkIcon = document.getElementById("demo-dark-icon");
+      const demoDarkLabel = document.getElementById("demo-dark-label");
+      const syncDarkUI = function (isDark) {
+        if (demoDarkBtn) demoDarkBtn.setAttribute("aria-pressed", isDark ? "true" : "false");
+        if (demoDarkIcon) demoDarkIcon.innerHTML = isDark ? "&#9728;" : "&#9790;";
+        if (demoDarkLabel) demoDarkLabel.textContent = isDark ? "Dark Mode: On" : "Dark Mode: Off";
+      };
+      const setDarkMode = function (isDark) {
+        document.body.classList.toggle("dark", isDark);
+        localStorage.setItem("vd_land_dark", isDark ? "1" : "0");
+        syncDarkUI(isDark);
+      };
       const savedDark = localStorage.getItem("vd_land_dark") === "1";
-      if (savedDark) document.body.classList.add("dark");
+      setDarkMode(savedDark);
 
       const splash = document.getElementById("vi-splash");
       if (splash) {
@@ -1132,10 +1447,64 @@
         setTimeout(function () { splash.classList.add("s2b"); }, 760);
         setTimeout(finishSplash, 1780);
       }
+      const toggleDarkWithInk = function (originEl) {
+        const nextDark = !document.body.classList.contains("dark");
+        const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduceMotion) {
+          setDarkMode(nextDark);
+          return;
+        }
+        const rect = originEl ? originEl.getBoundingClientRect() : null;
+        const x = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
+        const y = rect ? rect.top + rect.height / 2 : window.innerHeight / 2;
+        const endRadius = Math.hypot(
+          Math.max(x, window.innerWidth - x),
+          Math.max(y, window.innerHeight - y)
+        );
+        if (document.startViewTransition) {
+          const transition = document.startViewTransition(function () {
+            setDarkMode(nextDark);
+          });
+          transition.ready.then(function () {
+            document.documentElement.animate(
+              {
+                clipPath: [
+                  "circle(0px at " + x + "px " + y + "px)",
+                  "circle(" + endRadius + "px at " + x + "px " + y + "px)"
+                ]
+              },
+              {
+                duration: 620,
+                easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+                pseudoElement: "::view-transition-new(root)"
+              }
+            );
+          }).catch(function () {});
+          return;
+        }
+        const wave = document.createElement("div");
+        const size = endRadius * 2;
+        wave.className = "vd-ink-wave";
+        wave.style.left = x + "px";
+        wave.style.top = y + "px";
+        wave.style.width = size + "px";
+        wave.style.height = size + "px";
+        wave.style.background = nextDark ? "#0E131B" : "#F6F8FB";
+        document.body.appendChild(wave);
+        requestAnimationFrame(function () {
+          wave.classList.add("is-open");
+          setTimeout(function () { setDarkMode(nextDark); }, 180);
+          setTimeout(function () { wave.remove(); }, 680);
+        });
+      };
       themeBtn.addEventListener("click", function () {
-        document.body.classList.toggle("dark");
-        localStorage.setItem("vd_land_dark", document.body.classList.contains("dark") ? "1" : "0");
+        toggleDarkWithInk(themeBtn);
       });
+      if (demoDarkBtn) {
+        demoDarkBtn.addEventListener("click", function () {
+          toggleDarkWithInk(demoDarkBtn);
+        });
+      }
 
       const clock = document.getElementById("hero-clock");
       let secs = 12 * 60 + 4;
@@ -1160,16 +1529,16 @@
         });
       });
 
-      document.querySelectorAll(".cycle-btn").forEach(function (btn) {
+      document.querySelectorAll(".vd-sub-toggle-btn").forEach(function (btn) {
         btn.addEventListener("click", function () {
           const isYr = btn.dataset.cycle === "yearly";
-          document.querySelectorAll(".cycle-btn").forEach(function (b) { b.classList.remove("active"); });
-          btn.classList.add("active");
-          document.querySelectorAll(".plan-price[data-mo]").forEach(function (el) {
+          document.querySelectorAll(".vd-sub-toggle-btn").forEach(function (b) { b.classList.remove("is-active"); });
+          btn.classList.add("is-active");
+          document.querySelectorAll(".vd-plan-price[data-mo]").forEach(function (el) {
             const val = Number(isYr ? el.dataset.yr : el.dataset.mo).toLocaleString("en-IN");
-            el.innerHTML = "&#8377;" + val + "<small>/" + (isYr ? "yr" : "mo") + "</small>";
+            el.innerHTML = '<span class="vd-plan-currency">&#8377;</span>' + val + '<span class="vd-plan-period">/' + (isYr ? "yr" : "mo") + '</span>';
           });
-          document.querySelectorAll(".plan-sub[data-mo-sub]").forEach(function (el) {
+          document.querySelectorAll(".vd-plan-subprice[data-mo-sub]").forEach(function (el) {
             el.innerHTML = isYr ? el.dataset.yrSub : el.dataset.moSub;
           });
         });
