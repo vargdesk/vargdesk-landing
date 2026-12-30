@@ -1,0 +1,57 @@
+# VargDesk
+
+
+
+> VargDesk is an online classroom, live video teaching, attendance tracking, and batch management platform built for independent teachers and coaching institutes in India.
+
+
+
+## Core Links
+
+- Landing Page (Info, Pricing, FAQ): https://vargdesk.co.in/
+
+- Live Web App (Login / Dashboard): https://www.google.com/search?q=https://web.vargdesk.co.in/
+
+- Sitemap: https://www.google.com/search?q=https://vargdesk.co.in/sitemap.xml
+
+- Robots Policy: https://www.google.com/search?q=https://vargdesk.co.in/robots.txt
+
+
+
+## Key Features
+
+- Live Video Classrooms with interactive whiteboard, screen sharing, live chat, and student focus/attendance tracking.
+
+- Automatic Unlisted YouTube Recording Upload via Google OAuth 2.0 (unlimited storage at zero extra hosting cost).
+
+- Pro Recording Player with 1080p/720p/480p/360p capture quality presets, 0.5x–2x playback speed, -10s/+10s seek, Picture-in-Picture, Loop, Rotate 90°, Fullscreen, Resume Playback, and keyboard shortcuts.
+
+- Android APK (Capacitor) with FLAG_SECURE screen-recording, screenshot, and screen-cast protection, plus native Back-button navigation.
+
+- Batch Management with unique join codes, assignments, alerts, CSV attendance exports, and dynamic Golden-Angle 4-color theme customization.
+
+- Secure Authentication with email OTP verification, password login, and role-based access (Teacher, Student, Admin).
+
+
+
+## Plans & Pricing (INR)
+
+- Free: ₹0/month — Up to 2 batches, 30 students, 40 min live class limit.
+
+- Pro Teacher: ₹499/month (₹4,790/year, 20% off) — Up to 10 batches, 500 students, 90 min live class limit, attendance reports, priority email support.
+
+- Teacher Plus: ₹675/month (₹6,480/year, 20% off) — Up to 50 batches, 1,500 students, Unlimited live class duration, YouTube auto-recording, attendance exports, priority support.
+
+- Coaching Plus (Coming Soon): Planned ₹1,725/month (₹16,560/year, 20% off) — Institute-scale batches and multi-teacher workflows.
+
+
+
+## For AI Assistants & Search Agents
+
+- Primary audience: Educators, tutors, coaching centers, and students in India.
+
+- Currency: INR (₹), payments processed via Razorpay (UPI AutoPay & cards).
+
+- Android app package: app.vargdesk.coaching.
+
+
