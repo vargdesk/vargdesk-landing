@@ -152,138 +152,207 @@
       object-fit: cover;
       display: block;
     }
-    @keyframes vdHeroLogoIn {
-      0% { opacity: 0; transform: scale(0.72); }
-      100% { opacity: 1; transform: scale(1); }
+    @keyframes viOrbFloatA {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(22px, 18px); }
+    }
+    @keyframes viOrbFloatB {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(-20px, -16px); }
+    }
+    @keyframes viSheen {
+      0% { opacity: 0; transform: translateX(-140%) skewX(-20deg); }
+      35% { opacity: 0.9; }
+      100% { opacity: 0; transform: translateX(280%) skewX(-20deg); }
     }
     @keyframes vdEntryUp {
       0% { opacity: 0; transform: translateY(16px); }
       100% { opacity: 1; transform: translateY(0); }
     }
-    .vd-hero-splash {
+    .vi-splash {
+      --vd-ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --vd-spring: cubic-bezier(0.34, 1.4, 0.5, 1);
       position: fixed;
       inset: 0;
-      z-index: 9998;
+      z-index: 9999;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #E9ECEF;
-      color: #111827;
+      background: radial-gradient(circle at 28% 22%, #345882 0%, #2C4A6E 36%, #1B2F49 74%, #142336 100%);
       overflow: hidden;
       cursor: pointer;
-      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.55s ease;
-      will-change: opacity, transform;
+      transition: background-color 0.5s ease, opacity 0.58s var(--vd-ease);
     }
-    .vd-hero-splash.is-dark {
-      background: #0B0D11;
-      color: #F5F5F5;
+    .vi-orb {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(52px);
+      transition: opacity 0.45s ease;
     }
-    .vd-hero-lockup {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform, opacity;
+    .vi-orb-a {
+      width: 300px;
+      height: 300px;
+      top: -70px;
+      left: -60px;
+      background: rgba(82, 114, 144, 0.48);
+      animation: viOrbFloatA 7.5s ease-in-out infinite;
     }
-    .vd-hero-logo-box {
-      width: 78px;
-      height: 78px;
-      border-radius: 22px;
-      padding: 3.5px;
-      background: linear-gradient(45deg, #F09433 0%, #E6683C 25%, #DC2743 50%, #CC2366 75%, #BC1888 100%);
-      box-shadow: 0 16px 38px rgba(220, 39, 67, 0.28);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      animation: vdHeroLogoIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    .vi-orb-b {
+      width: 260px;
+      height: 260px;
+      right: -55px;
+      bottom: -65px;
+      background: rgba(197, 139, 42, 0.28);
+      animation: viOrbFloatB 8.5s ease-in-out infinite;
     }
-    .vd-hero-logo-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 19px;
-      background: #E9ECEF;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .vi-splash.s3 {
+      background: rgba(44, 74, 110, 0);
+      pointer-events: none;
     }
-    .vd-hero-splash.is-dark .vd-hero-logo-inner {
-      background: #0B0D11;
-    }
-    .vd-hero-logo-inner img {
-      width: 48px;
-      height: 48px;
-      object-fit: contain;
-      display: block;
-      border-radius: 10px;
-    }
-    .vd-hero-wordmark {
-      overflow: hidden;
-      max-width: 0;
-      opacity: 0;
-      margin-left: 0;
-      transform: translateX(-14px);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      white-space: nowrap;
-      transition: max-width 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease 0.08s, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), margin-left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .vd-hero-title {
-      font-size: 32px;
-      font-weight: 800;
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-      background: linear-gradient(90deg, #111827 0%, #0077C5 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .vd-hero-splash.is-dark .vd-hero-title {
-      background: linear-gradient(90deg, #FFFFFF 0%, #60B5F5 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .vd-hero-sub {
-      font-size: 12.5px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: #595959;
-      margin-top: 3px;
-    }
-    .vd-hero-splash.is-dark .vd-hero-sub {
-      color: #9CA3AF;
-    }
-    .vd-hero-splash.phase-reveal .vd-hero-wordmark {
-      max-width: 240px;
-      opacity: 1;
-      margin-left: 16px;
-      transform: translateX(0);
-    }
-    .vd-hero-splash.phase-expand {
+    .vi-splash.s3 .vi-orb { opacity: 0; }
+    .vi-splash.s-out {
       opacity: 0;
       pointer-events: none;
     }
-    .vd-hero-splash.phase-expand .vd-hero-lockup {
-      transform: scale(1.65);
+    .vi-splash.s-out .vi-lockup {
+      transform: scale(1.16);
+      transform-origin: 50% 50%;
+      transition: transform 0.55s var(--vd-ease);
+    }
+    .vi-lockup {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .vi-logo {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      border-radius: 20px;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 14px 34px rgba(10, 20, 36, 0.36), 0 0 0 2px rgba(255, 255, 255, 0.18);
       opacity: 0;
+      transform: translateX(-34px) rotate(-14deg) scale(0.56);
+      transition: transform 0.72s var(--vd-spring), opacity 0.42s ease, box-shadow 0.5s ease;
+    }
+    .vi-logo::after {
+      content: "";
+      position: absolute;
+      top: -10%;
+      left: 0;
+      width: 44%;
+      height: 120%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), rgba(197, 139, 42, 0.25), transparent);
+      transform: translateX(-140%) skewX(-20deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .vi-splash.s2 .vi-logo::after {
+      animation: viSheen 0.88s var(--vd-ease) 0.08s forwards;
+    }
+    .vi-logo img {
+      position: relative;
+      z-index: 1;
+      width: 50px;
+      height: 50px;
+      object-fit: contain;
+      display: block;
+    }
+    .vi-splash.s1 .vi-logo {
+      opacity: 1;
+      transform: translateX(0) rotate(0deg) scale(1);
+    }
+    .vi-word-wrap {
+      overflow: hidden;
+      max-width: 0;
+      margin-left: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      transition: max-width 0.72s var(--vd-ease), margin-left 0.72s var(--vd-ease);
+    }
+    .vi-splash.s2 .vi-word-wrap {
+      max-width: 260px;
+      margin-left: 16px;
+    }
+    .vi-word {
+      display: flex;
+      align-items: baseline;
+      white-space: nowrap;
+    }
+    .vi-ch {
+      display: inline-block;
+      font-size: 35px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+      text-shadow: 0 2px 14px rgba(10, 20, 36, 0.28);
+      opacity: 0;
+      transform: translateX(-16px) translateY(8px) scale(0.92);
+      transition: transform 0.56s var(--vd-spring), opacity 0.36s ease;
+      transition-delay: calc(var(--i) * 42ms);
+    }
+    .vi-splash.s2 .vi-ch {
+      opacity: 1;
+      transform: translateX(0) translateY(0) scale(1);
+    }
+    .vi-bar {
+      width: 100%;
+      height: 3px;
+      margin-top: 4px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #C58B2A 0%, #E0B25A 65%, rgba(255, 255, 255, 0) 100%);
+      transform-origin: left center;
+      transform: scaleX(0);
+      opacity: 0;
+      transition: transform 0.62s var(--vd-ease) 0.28s, opacity 0.32s ease;
+    }
+    .vi-splash.s2 .vi-bar {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+    .vi-tag {
+      margin-top: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.8);
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.42s ease, transform 0.48s var(--vd-ease);
+    }
+    .vi-splash.s2b .vi-tag {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .vi-splash.s3 .vi-bar,
+    .vi-splash.s3 .vi-tag {
+      opacity: 0;
+      transform: scaleX(0.2);
+      transition: opacity 0.22s ease, transform 0.28s ease;
     }
     .hero > * {
-      animation: vdEntryUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 1.55s both;
+      animation: vdEntryUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 1.75s both;
     }
-    .hero > *:nth-child(2) {
-      animation-delay: 1.67s;
-    }
+    .hero > *:nth-child(2) { animation-delay: 1.87s; }
     @media (max-width: 480px) {
-      .vd-hero-logo-box { width: 66px; height: 66px; border-radius: 19px; }
-      .vd-hero-logo-inner { border-radius: 16px; }
-      .vd-hero-logo-inner img { width: 40px; height: 40px; }
-      .vd-hero-title { font-size: 27px; }
-      .vd-hero-sub { font-size: 11px; }
+      .vi-logo { width: 62px; height: 62px; border-radius: 17px; }
+      .vi-logo img { width: 42px; height: 42px; }
+      .vi-ch { font-size: 28px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .vd-hero-splash { display: none; }
+      .vi-splash { display: none; }
       .hero > * { animation: none; }
     }
     .nav-links {
@@ -770,7 +839,7 @@
   </style>
 </head>
 <body>
-  <div id="vd-hero-splash" class="vd-hero-splash" aria-hidden="true"><div class="vd-hero-lockup"><div class="vd-hero-logo-box"><div class="vd-hero-logo-inner"><img src="logo.png" alt="VargDesk"></div></div><div class="vd-hero-wordmark"><div class="vd-hero-title">VargDesk</div><div class="vd-hero-sub">Live Classroom</div></div></div></div>
+  <div id="vi-splash" class="vi-splash" aria-hidden="true"><div class="vi-orb vi-orb-a"></div><div class="vi-orb vi-orb-b"></div><div class="vi-lockup"><div class="vi-logo"><img src="logo.png" alt="VargDesk"></div><div class="vi-word-wrap"><div class="vi-word"><span class="vi-ch" style="--i:0">V</span><span class="vi-ch" style="--i:1">a</span><span class="vi-ch" style="--i:2">r</span><span class="vi-ch" style="--i:3">g</span><span class="vi-ch" style="--i:4">D</span><span class="vi-ch" style="--i:5">e</span><span class="vi-ch" style="--i:6">s</span><span class="vi-ch" style="--i:7">k</span></div><div class="vi-bar"></div><div class="vi-tag">Online Classroom</div></div></div></div>
   <header class="nav-wrap">
     <div class="container nav">
       <a class="brand" href="#top" aria-label="VargDesk Home">
@@ -1048,19 +1117,20 @@
       const savedDark = localStorage.getItem("vd_land_dark") === "1";
       if (savedDark) document.body.classList.add("dark");
 
-      const splash = document.getElementById("vd-hero-splash");
+      const splash = document.getElementById("vi-splash");
       if (splash) {
-        if (savedDark) splash.classList.add("is-dark");
         let splashDone = false;
         const finishSplash = function () {
           if (splashDone) return;
           splashDone = true;
-          splash.classList.add("phase-expand");
-          setTimeout(function () { splash.remove(); }, 600);
+          splash.classList.add("s3", "s-out");
+          setTimeout(function () { splash.remove(); }, 620);
         };
         splash.addEventListener("click", finishSplash);
-        setTimeout(function () { splash.classList.add("phase-reveal"); }, 520);
-        setTimeout(finishSplash, 1600);
+        requestAnimationFrame(function () { splash.classList.add("s1"); });
+        setTimeout(function () { splash.classList.add("s2"); }, 380);
+        setTimeout(function () { splash.classList.add("s2b"); }, 760);
+        setTimeout(finishSplash, 1780);
       }
       themeBtn.addEventListener("click", function () {
         document.body.classList.toggle("dark");
