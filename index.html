@@ -236,20 +236,6 @@
       background: rgba(197, 139, 42, 0.28);
       animation: viOrbFloatB 8.5s ease-in-out infinite;
     }
-    .vi-splash.s3 {
-      background: rgba(44, 74, 110, 0);
-      pointer-events: none;
-    }
-    .vi-splash.s3 .vi-orb { opacity: 0; }
-    .vi-splash.s-out {
-      opacity: 0;
-      pointer-events: none;
-    }
-    .vi-splash.s-out .vi-lockup {
-      transform: scale(1.16);
-      transform-origin: 50% 50%;
-      transition: transform 0.55s var(--vd-ease);
-    }
     .vi-lockup {
       position: relative;
       z-index: 2;
@@ -366,16 +352,10 @@
       opacity: 1;
       transform: translateY(0);
     }
-    .vi-splash.s3 .vi-bar,
-    .vi-splash.s3 .vi-tag {
-      opacity: 0;
-      transform: scaleX(0.2);
-      transition: opacity 0.22s ease, transform 0.28s ease;
-    }
     .hero > * {
-      animation: vdEntryUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 1.75s both;
+      animation: vdEntryUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 2.35s both;
     }
-    .hero > *:nth-child(2) { animation-delay: 1.87s; }
+    .hero > *:nth-child(2) { animation-delay: 2.47s; }
     @media (max-width: 480px) {
       .vi-logo { width: 62px; height: 62px; border-radius: 17px; }
       .vi-logo img { width: 42px; height: 42px; }
@@ -1206,6 +1186,55 @@
         grid-template-columns: 1fr;
       }
     }
+    /* Splash: name collapses into the logo, logo flies to the header */
+    .vi-splash { background: none; }
+    .vi-splash::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 28% 22%, #345882 0%, #2C4A6E 36%, #1B2F49 74%, #142336 100%); transition: opacity .7s ease; }
+    .vi-splash.collapse .vi-word-wrap { max-width: 0; margin-left: 0; transition-duration: .5s; }
+    .vi-splash.collapse .vi-ch { opacity: 0; transform: translateX(-28px) scale(.6); transition: transform .34s ease, opacity .28s ease; transition-delay: calc((7 - var(--i)) * 22ms); }
+    .vi-splash.collapse :is(.vi-bar, .vi-tag) { opacity: 0; transition: opacity .2s ease; }
+    .vi-splash.fly { pointer-events: none; }
+    .vi-splash.fly::before, .vi-splash.fly .vi-orb { opacity: 0; }
+    .vi-splash.fly .vi-logo, .vi-splash.fly .vi-logo img { transition: all .75s cubic-bezier(.65, 0, .25, 1); }
+    html.vd-intro .brand-mark { visibility: hidden; }
+    .brand > span:last-child { transition: opacity .45s ease .35s; }
+    html.vd-intro .brand > span:last-child { opacity: 0; transition: none; }
+
+    /* Mobile and tablet */
+    .menu-btn { display: none; }
+    .hero > *, .bento > *, .pricing-grid > *, .theme-lab > * { min-width: 0; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    @media (max-width: 960px) {
+      .menu-btn { display: inline-flex; }
+      .nav-links.open { display: flex; flex-direction: column; align-items: stretch; gap: 0; position: absolute; top: 100%; left: 0; right: 0; padding: 8px 20px 16px; background: var(--bg); border-bottom: 1px solid var(--border); box-shadow: var(--shadow-md); max-height: calc(100vh - 70px); overflow-y: auto; }
+      .nav-links.open a { padding: 13px 4px; font-size: 16px; }
+      .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+      .stage-preview { width: 100%; max-width: 620px; justify-self: center; }
+      section[id] { scroll-margin-top: 76px; }
+    }
+    @media (min-width: 581px) and (max-width: 960px) {
+      .container { padding-left: 32px; padding-right: 32px; }
+      .hero { text-align: center; justify-items: center; }
+      .hero-ctas, .hero-trust { justify-content: center; }
+      .hero-sub { margin-left: auto; margin-right: auto; max-width: 600px; }
+      .stage-preview { text-align: left; }
+    }
+    @media (max-width: 580px) {
+      .hero { padding: 28px 16px 32px; }
+      h1 { font-size: clamp(30px, 9vw, 40px); }
+      h2 { font-size: clamp(24px, 7vw, 30px); overflow-wrap: break-word; }
+      .hero-ctas { flex-direction: column; align-items: stretch; }
+      .hero-trust { flex-wrap: wrap; }
+      .stage-top { flex-wrap: wrap; gap: 8px; }
+      .stage-canvas { padding: 14px; }
+      th, td { padding: 11px 12px; }
+    }
+    @media (max-width: 420px) {
+      .container { padding-left: 14px; padding-right: 14px; }
+      .nav, .nav-actions { gap: 7px; }
+      .nav-actions .btn { padding: 8px 11px; font-size: 13px; white-space: nowrap; }
+      .brand { font-size: 16px; gap: 8px; }
+    }
+    @media (max-width: 349px) { .brand > span:last-child { display: none; } }
   </style>
 </head>
 <body>
@@ -1229,6 +1258,7 @@
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
         <a class="btn btn-accent" href="https://web.vargdesk.co.in/">Open App &rarr;</a>
+        <button id="menu-btn" class="btn icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false">&#9776;</button>
       </div>
     </div>
   </header>
@@ -1530,19 +1560,55 @@
 
       const splash = document.getElementById("vi-splash");
       if (splash) {
+        const root = document.documentElement;
+        const brandMark = document.querySelector(".brand-mark");
+        const logo = splash.querySelector(".vi-logo");
+        const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         let splashDone = false;
+        const land = function () {
+          root.classList.remove("vd-intro");
+          splash.remove();
+        };
+        const fly = function () {
+          if (!brandMark) return land();
+          const from = logo.getBoundingClientRect();
+          const to = brandMark.getBoundingClientRect();
+          const target = getComputedStyle(brandMark);
+          const img = logo.querySelector("img");
+          const scale = to.width / from.width;
+          splash.classList.add("fly");
+          logo.style.transform = "translate(" + (to.left + to.width / 2 - from.left - from.width / 2) + "px," + (to.top + to.height / 2 - from.top - from.height / 2) + "px) scale(" + scale + ")";
+          logo.style.backgroundColor = target.backgroundColor;
+          logo.style.boxShadow = target.boxShadow;
+          img.style.transform = "scale(" + (brandMark.querySelector("img").offsetWidth / scale / img.offsetWidth) + ")";
+          setTimeout(land, 780);
+        };
         const finishSplash = function () {
           if (splashDone) return;
           splashDone = true;
-          splash.classList.add("s3", "s-out");
-          setTimeout(function () { splash.remove(); }, 620);
+          splash.classList.add("s1", "collapse");
+          setTimeout(fly, 560);
         };
-        splash.addEventListener("click", finishSplash);
-        requestAnimationFrame(function () { splash.classList.add("s1"); });
-        setTimeout(function () { splash.classList.add("s2"); }, 380);
-        setTimeout(function () { splash.classList.add("s2b"); }, 760);
-        setTimeout(finishSplash, 1780);
+        if (still) {
+          splash.remove();
+        } else {
+          root.classList.add("vd-intro");
+          splash.addEventListener("click", finishSplash);
+          requestAnimationFrame(function () { splash.classList.add("s1"); });
+          setTimeout(function () { splash.classList.add("s2"); }, 380);
+          setTimeout(function () { splash.classList.add("s2b"); }, 760);
+          setTimeout(finishSplash, 1700);
+        }
       }
+      const menuBtn = document.getElementById("menu-btn");
+      const navLinks = document.querySelector(".nav-links");
+      const setMenu = function (open) {
+        navLinks.classList.toggle("open", open);
+        menuBtn.setAttribute("aria-expanded", String(open));
+        menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      };
+      menuBtn.addEventListener("click", function () { setMenu(!navLinks.classList.contains("open")); });
+      navLinks.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
       const toggleDarkWithInk = function (originEl) {
         const nextDark = !document.body.classList.contains("dark");
         const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
